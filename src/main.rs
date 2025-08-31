@@ -34,7 +34,16 @@ fn main() {
     by calling it like this "./about_me.exe". Or without the ".exe" if your're not in windows.
      */
 
-    print!("I'm very short, probably the shortest people among the ones close to me (friends).");
-    println!("I'm 22 years old, and my birhthday was August 28th.");
-    println!("I have passion to learn about Rust.");
+    let sentences_about_me: [String; 3] = [
+        String::from("I'm very short, the shortest people among the ones close to me (friends)."),
+        String::from("I'm 22 years old, and my birhthday was August 28th."),
+        String::from("I have passion to learn about Rust."),
+    ];
+    for (i, sentence) in sentences_about_me.iter().enumerate() {
+        if i == 0 {
+            print!("{}", sentence);
+            continue;
+        }
+        println!("{}", sentence)
+    }
 }
